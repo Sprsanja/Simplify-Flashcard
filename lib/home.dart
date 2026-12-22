@@ -2,16 +2,23 @@ import 'package:flutter/material.dart';
 
 
 class AppColors {
-  static const deepPlum = Color(0xFF1F1B26);
-  static const mauveGray = Color(0xFF2E293A);
+  // Background
+  static const backgroundTop = Color(0xFFF6C6A8);
+  static const backgroundMiddle = Color(0xFFD9CDE8);
+  static const backgroundBottom = Color(0xFF2E293A);
 
-  static const milkyLavender = Color(0xFFF5EAF2);
-  static const softLavender = Color(0xFFE8DDF2);
-  static const dustyLavender = Color(0xFFB4A7D6);
+  // Surfaces
+  static const cream = Color(0xFFFFF0E5);
+  static const lavender = Color(0xFFE9DCEB);
+  static const mauve = Color(0xFFC8BFCF);
 
-  static const softPeach = Color(0xFFFFB27A);
-  static const warmCream = Color(0xFFFFE7D6);
-  static const sageGreen = Color(0xFFA7C7A0);
+  // Accents
+  static const peach = Color(0xFFF6C6A8);
+  static const sage = Color(0xFFC7D9C0);
+
+  // Text
+  static const primaryText = Color(0xFF453B52);
+  static const secondaryText = Color(0xFF827789);
 }
 
 class Home extends StatefulWidget {
@@ -28,19 +35,26 @@ class _HomeState extends State<Home> {
 
 
     return Scaffold(
-
       appBar: AppBar(
-        toolbarHeight: 60,
-        backgroundColor: Color(0xFFFFB27A),
-        title: Text(
-          "CozyCard",
+        toolbarHeight: 30,
+        backgroundColor: Color(0xFFF6C6A8),
+        title: Row(
+          children: [
+          Text(
+          "CozyCard | ",
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
           ),
         ),
-      ),
-
+            Text(
+              "Before dreamland.",
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 12
+              ),
+            ),
+      ],),),
       body: Container(
 
         decoration: BoxDecoration(
@@ -48,13 +62,15 @@ class _HomeState extends State<Home> {
             begin: AlignmentGeometry.bottomCenter,
             end: AlignmentGeometry.topCenter,
             colors: [
-            Color(0xFF1F1B26),
-            Color(0xFFFFB27A),
+            Color(0xFF2E293A),
+            Color(0xFFD9CDE8),
+            Color(0xFFF6C6A8),
           ],
             ),
           ),
 
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             InkWell(
               onTap: (){},
@@ -79,11 +95,12 @@ class _HomeState extends State<Home> {
                     begin: AlignmentGeometry.topLeft,
                     end: AlignmentGeometry.bottomRight,
                     colors: [
-                      Color(0xFFFFB27A),
-                      Color(0xFFB4A7D6)
+                      Color(0xFFFFF0E5),
+                      Color(0xFFE9DCEB)
                     ],
                   ),
                 ),
+                padding: EdgeInsets.all(10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -94,10 +111,64 @@ class _HomeState extends State<Home> {
                           fontSize: 22
                       ),
                     ),
+                    Text(
+                      "Ready to review your cards?",
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ],
                 ),
               ),
             ),
+            Container(
+              padding: EdgeInsets.only(left: 10),
+              child: Column(
+                children: [
+                  Text(
+                    "Your Deck",
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+
+            Row(
+              children: [
+                Column(
+                  children: [
+                    InkWell( onTap: (){},
+                      child:
+                    Container(
+                      margin: EdgeInsets.only(left: 15),
+                      height: 220,
+                      width: 160,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(13),
+                        gradient: LinearGradient(
+                          begin: AlignmentGeometry.centerLeft,
+                          end: AlignmentGeometry.centerRight,
+                          colors: [
+                            AppColors.cream,
+                            AppColors.lavender,
+                          ],
+                        ),
+                        border: Border.all(
+                          color: AppColors.mauve,
+                        )
+                      ),
+                    ),),
+                  ],
+                )
+              ],
+            )
+
+
           ],
         ),
       )
