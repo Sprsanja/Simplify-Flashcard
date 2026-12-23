@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'models/deck.dart';
 
 
 
@@ -36,11 +37,28 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+
+
+
+  List<Deck> decks = [];
+
+  void addDeck(String deckName){
+    Deck newDeck = Deck();
+    newDeck.deckName = deckName;
+
+    setState(() {
+      decks.add(newDeck);
+    });
+  }
+
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBodyBehindAppBar: true,
+      extendBodyBehindAppBar: false,
       appBar: AppBar(
+        toolbarHeight: 50,
         backgroundColor: AppColors.backgroundTop,
         title: Row(
           children: [
@@ -65,7 +83,6 @@ class _HomeState extends State<Home> {
             begin: AlignmentGeometry.bottomCenter,
             end: AlignmentGeometry.topCenter,
             colors: [
-              AppColors.backgroundBottom,
               AppColors.backgroundMiddle,
               AppColors.backgroundTop,
             ]
@@ -73,10 +90,32 @@ class _HomeState extends State<Home> {
         ),
         child: Column(
           children: [
-
-          ],
-        ),
-      ),
+            Container(
+              margin: EdgeInsets.all(15),
+              height: 180,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                gradient: LinearGradient(
+                  begin: AlignmentGeometry.bottomCenter,
+                  end: AlignmentGeometry.topCenter,
+                  colors: [
+                    AppColors.lavender,
+                    AppColors.cream,
+                  ],
+                ),
+                boxShadow: [
+                  BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.25),
+                  blurRadius: 6,
+                  offset: Offset(0, 8)
+                ),
+                ]
+              ),
+    ),
+    ],
+    )
+      )
 
 
     );
