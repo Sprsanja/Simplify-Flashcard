@@ -51,6 +51,7 @@ class _HomeState extends State<Home> {
     });
   }
 
+  TextEditingController deckNameController = TextEditingController();
 
 
   @override
@@ -113,7 +114,51 @@ class _HomeState extends State<Home> {
                 ]
               ),
     ),
-    ],
+          Row(
+            children: [
+              Text(
+                "",
+              ),
+              Spacer(),
+              Padding(padding: EdgeInsetsGeometry.only(right: 15),
+              child: TextButton(onPressed: (){
+
+                showDialog(context: context, builder: (context) {
+                  return AlertDialog(
+                    title: Text(
+                      "Create Deck",
+                    ),
+                    content: TextField(controller: deckNameController,
+                    decoration: InputDecoration(
+                      hintText: "Enter Deck Name",
+                    ),
+                    ),
+                  );
+                });
+
+              },
+                style: TextButton.styleFrom(
+                  elevation: 5,
+                  shadowColor: Colors.black,
+                  padding: EdgeInsets.all(12),
+                  backgroundColor: AppColors.lavender,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadiusGeometry.circular(12),
+                  )
+                ),
+                child: Text(
+                  "Add Card",
+                  style: TextStyle(
+                  ),
+                ),
+              ),
+              )
+
+            ],
+          )
+
+          ],
+
     )
       )
 
