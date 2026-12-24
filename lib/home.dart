@@ -42,9 +42,12 @@ class _HomeState extends State<Home> {
 
   List<Deck> decks = [];
 
-  void addDeck(String deckName){
-    Deck newDeck = Deck();
-    newDeck.deckName = deckName;
+  void addDeck(String deckName) {
+    Deck newDeck = Deck(
+      deckName: deckName,
+      deckColor1: AppColors.lavender,
+      deckColor2: AppColors.cream,
+    );
 
     setState(() {
       decks.add(newDeck);
@@ -133,6 +136,24 @@ class _HomeState extends State<Home> {
                       hintText: "Enter Deck Name",
                     ),
                     ),
+
+                    actions: [
+                      TextButton(onPressed: (){
+                        setState(() {
+                        });
+                        Navigator.pop(context);
+                        deckNameController.clear();
+                      },
+                      child: Text("Cancel"),
+                      ),
+                      TextButton(onPressed: (){
+                        addDeck(deckNameController.text);
+                        Navigator.pop(context);
+                        deckNameController.clear();
+                      },
+                      child: Text("Create"),
+                      )
+                    ],
                   );
                 });
 
@@ -155,7 +176,41 @@ class _HomeState extends State<Home> {
               )
 
             ],
-          )
+          ),
+
+            Expanded(
+              child: ListView.builder(
+                itemCount: decks.length,
+                itemBuilder: (context, index) {
+                  return Container(
+                    margin: const EdgeInsets.all(12),
+                    height: 200,
+                    width: 50,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(15),
+                      gradient: LinearGradient(
+                        colors: [
+                          decks[index].deckColor1,
+                          decks[index].deckColor2,
+                        ],
+                      ),
+                    ),
+                    child: Center(
+                      child: Text(
+                        decks[index].deckName,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primaryText,
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+
+
 
           ],
 
