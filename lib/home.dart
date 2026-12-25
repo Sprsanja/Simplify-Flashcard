@@ -179,36 +179,47 @@ class _HomeState extends State<Home> {
           ),
 
             Expanded(
-              child: ListView.builder(
+              child: GridView.builder(
+                padding: EdgeInsets.all(15),
                 itemCount: decks.length,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: 1.2,
+                ),
                 itemBuilder: (context, index) {
-                  return Container(
-                    margin: const EdgeInsets.all(12),
-                    height: 200,
-                    width: 50,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      gradient: LinearGradient(
-                        colors: [
-                          decks[index].deckColor1,
-                          decks[index].deckColor2,
-                        ],
-                      ),
-                    ),
-                    child: Center(
-                      child: Text(
-                        decks[index].deckName,
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primaryText,
+                  Deck deck = decks[index];
+
+                  return InkWell(
+                    child: Container(
+                      padding: EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        gradient: LinearGradient(
+                          begin: Alignment.bottomCenter,
+                          end: Alignment.topCenter,
+                          colors: [
+                            deck.deckColor1,
+                            deck.deckColor2,
+                          ],
                         ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.2),
+                            offset: Offset(2, 2),
+                            blurRadius: 8
+                          )
+                        ]
+                      ),
+                      child: Text(
+                        deck.deckName,
                       ),
                     ),
                   );
                 },
               ),
-            ),
+            )
 
 
 
