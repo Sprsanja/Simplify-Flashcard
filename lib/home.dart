@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'models/deck.dart';
+import 'models/text_style.dart';
 
 
 
@@ -47,6 +48,7 @@ class _HomeState extends State<Home> {
       deckName: deckName,
       deckColor1: AppColors.lavender,
       deckColor2: AppColors.cream,
+      textStyle: AppTextStyles.heading,
     );
 
     setState(() {
@@ -68,10 +70,7 @@ class _HomeState extends State<Home> {
           children: [
             Text(
               "Cozy Card",
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 22,
-              ),
+              style: AppTextStyles.heading,
             ),
 
           ],
@@ -106,6 +105,7 @@ class _HomeState extends State<Home> {
                   colors: [
                     AppColors.lavender,
                     AppColors.cream,
+
                   ],
                 ),
                 boxShadow: [
@@ -116,11 +116,44 @@ class _HomeState extends State<Home> {
                 ),
                 ]
               ),
+              child: Column(
+                children: [
+                  Padding(
+                    padding: EdgeInsetsGeometry.only(left: 12, top: 12),
+                    child:
+                    Row(
+                      children: [
+                        const Text(
+                          "Get cozy and ready to learn",
+                          style: AppTextStyles.heading,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(padding: EdgeInsetsGeometry.only(left: 12),
+                    child: Row(children: [
+                      const Text(
+                        "Learn a little before you drift away",
+                        style: AppTextStyles.secondary,
+                      )
+                    ],),
+
+                  )
+
+                ],
+              ),
     ),
           Row(
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Text(
-                "",
+              
+              Padding(
+                padding: EdgeInsetsGeometry.only(left: 12),
+                child: Text(
+                  "Your Decks: ",
+                  style: AppTextStyles.heading,
+                ),
+
               ),
               Spacer(),
               Padding(padding: EdgeInsetsGeometry.only(right: 15),
@@ -144,14 +177,18 @@ class _HomeState extends State<Home> {
                         Navigator.pop(context);
                         deckNameController.clear();
                       },
-                      child: Text("Cancel"),
+                      child: Text("Cancel",
+                      style: AppTextStyles.body,
+                      ),
                       ),
                       TextButton(onPressed: (){
                         addDeck(deckNameController.text);
                         Navigator.pop(context);
                         deckNameController.clear();
                       },
-                      child: Text("Create"),
+                      child: Text("Create",
+                      style: AppTextStyles.body,
+                      ),
                       )
                     ],
                   );
@@ -168,15 +205,19 @@ class _HomeState extends State<Home> {
                   )
                 ),
                 child: Text(
-                  "Add Card",
-                  style: TextStyle(
-                  ),
+                  "Add Deck",
+                  style: AppTextStyles.body,
                 ),
               ),
               )
 
             ],
           ),
+
+
+
+
+
 
             Expanded(
               child: GridView.builder(
@@ -186,12 +227,13 @@ class _HomeState extends State<Home> {
                   crossAxisCount: 2,
                   crossAxisSpacing: 12,
                   mainAxisSpacing: 12,
-                  childAspectRatio: 1.2,
+                  childAspectRatio: 1.0,
                 ),
                 itemBuilder: (context, index) {
                   Deck deck = decks[index];
 
                   return InkWell(
+                    onTap: (){},
                     child: Container(
                       padding: EdgeInsets.all(12),
                       decoration: BoxDecoration(
@@ -214,6 +256,7 @@ class _HomeState extends State<Home> {
                       ),
                       child: Text(
                         deck.deckName,
+                        style: deck.textStyle,
                       ),
                     ),
                   );
