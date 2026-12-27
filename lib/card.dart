@@ -35,11 +35,28 @@ class _FlashCardPageState extends State<FlashCardPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.deck.deckName),
+        backgroundColor: AppColors.backgroundTop,
+        title: Text(widget.deck.deckName,
+          style: AppTextStyles.heading,
+        ),
       ),
-      body: const Center(
-        child: Text("Testing"),
-      ),
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: AlignmentGeometry.topCenter,
+            end: AlignmentGeometry.bottomCenter,
+            colors: [
+              AppColors.backgroundTop,
+              AppColors.backgroundMiddle,
+            ]
+          )
+        ),
+        child: Column(
+
+        ),
+      )
     );
   }
 }
