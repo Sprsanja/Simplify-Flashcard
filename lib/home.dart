@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:simplify_flashcard/card.dart';
 import 'models/deck.dart';
 import 'models/text_style.dart';
 
@@ -38,7 +39,6 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-
 
 
   List<Deck> decks = [];
@@ -137,8 +137,7 @@ class _HomeState extends State<Home> {
                         style: AppTextStyles.secondary,
                       )
                     ],),
-
-                  )
+                  ),
 
                 ],
               ),
@@ -233,7 +232,9 @@ class _HomeState extends State<Home> {
                   Deck deck = decks[index];
 
                   return InkWell(
-                    onTap: (){},
+                    onTap: (){
+                      Navigator.push(context, MaterialPageRoute(builder: ((context) => FlashCardPage(deck: deck))));
+                    },
                     child: Container(
                       padding: EdgeInsets.all(12),
                       decoration: BoxDecoration(
