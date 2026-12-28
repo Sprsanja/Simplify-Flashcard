@@ -54,9 +54,81 @@ class _FlashCardPageState extends State<FlashCardPage> {
           )
         ),
         child: Column(
+          children: [
+            Padding(padding: EdgeInsetsGeometry.only(left: 30, right: 30, top: 40, bottom: 2,),
+              child: Container(
+                width: 330,
+                height: 550,
+                decoration:
+                BoxDecoration(
+                  borderRadius: BorderRadiusGeometry.circular(12),
+                    gradient: LinearGradient(
+                        begin: AlignmentGeometry.topCenter,
+                        end: AlignmentGeometry.bottomCenter,
+                        colors: [
+                          AppColors.cream,
+                          AppColors.lavender,
+                        ]
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.4),
+                        offset: Offset(0, 6),
+                        blurRadius: 10,
+                      )
+                    ]
+                ),
+              ),
+            ),
+            Column(
+              children: [
+                Padding(padding: EdgeInsetsGeometry.only(left: 30, right: 30, top: 2, bottom: 2),
+                child: Container(
+                  width: 330,
+                  height: 60,
+                  decoration: BoxDecoration(
+                    boxShadow: [BoxShadow(
+                      color:Colors.black.withValues(alpha: 0.4),
+                      offset: Offset(0,6),
+                      blurRadius: 6
+                    )],
+                    borderRadius: BorderRadiusGeometry.circular(12),
+                      gradient: LinearGradient(
+                          begin: AlignmentGeometry.topCenter,
+                          end: AlignmentGeometry.bottomCenter,
+                          colors: [
+                            AppColors.cream,
+                            AppColors.lavender,
+                          ]
+                      ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      TextButton(onPressed: (){},
+                      child: Text(
+                        "Delete",
+                        style: AppTextStyles.heading,
+                      ),),
+                      TextButton(onPressed: (){},
+                        child: Text(
+                          "Study",
+                          style: AppTextStyles.heading,
+                        ),),
+                      TextButton(onPressed: (){},
+                        child: Text(
+                          "Add",
+                          style: AppTextStyles.heading,
+                        ),)
+                    ],
+                  ),
+                )),
 
+              ],
+            )
+          ],
+        )
         ),
-      )
     );
   }
 }
