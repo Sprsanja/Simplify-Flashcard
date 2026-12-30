@@ -9,12 +9,16 @@ class Card {
   Color cardColor1;
   Color cardColor2;
   TextStyle textStyle;
+  String question;
+  String answer;
 
   Card({
     required this.cardName,
     required this.cardColor1,
     required this.cardColor2,
     required this.textStyle,
+    required this.question,
+    required this.answer,
   });
 }
 
@@ -35,7 +39,7 @@ class _FlashCardPageState extends State<FlashCardPage> {
   final questionController = TextEditingController();
   final answerController = TextEditingController();
 
-
+  List<Card> newQuestion = [];
 
   @override
   Widget build(BuildContext context) {
@@ -86,11 +90,28 @@ class _FlashCardPageState extends State<FlashCardPage> {
                 ),
                 child: Column(
                   children: [
-                    TextField(
-                      controller: questionController,
-                      decoration: InputDecoration(
-                        hintText: "Question",
-                      ),
+                    Column(
+                      children: [
+                        TextField(
+                          controller: questionController,
+                          decoration: InputDecoration(
+                            hintText: "Enter question",
+                            border: InputBorder.none,
+                          ),
+                        ),
+
+                        Text(
+                          newQuestion.isEmpty
+                              ? "Question"
+                              : newQuestion.last.question,
+                          style: AppTextStyles.heading.copyWith(
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
                     )
                   ],
 
@@ -134,11 +155,31 @@ class _FlashCardPageState extends State<FlashCardPage> {
                           "Study",
                           style: AppTextStyles.heading,
                         ),),
-                      TextButton(onPressed: (){},
+                      TextButton(
+                        onPressed: () {
+                          if (questionController.text.trim().isEmpty) return;
+
+                          setState(() {
+                            newQuestion.add(
+                              Card(
+                                cardName: "Card ${newQuestion.length + 1}",
+                                cardColor1: AppColors.cream,
+                                cardColor2: AppColors.lavender,
+                                textStyle: AppTextStyles.heading,
+                                question: questionController.text.trim(),
+                                answer: answerController.text.trim(),
+                              ),
+                            );
+
+                            questionController.clear();
+                            answerController.clear();
+                          });
+                        },
                         child: Text(
                           "Add",
                           style: AppTextStyles.heading,
-                        ),)
+                        ),
+                      )
                     ],
                   ),
                 )),
