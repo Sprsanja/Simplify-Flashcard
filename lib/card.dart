@@ -31,6 +31,12 @@ class FlashCardPage extends StatefulWidget {
 }
 
 class _FlashCardPageState extends State<FlashCardPage> {
+
+  final questionController = TextEditingController();
+  final answerController = TextEditingController();
+
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -78,6 +84,19 @@ class _FlashCardPageState extends State<FlashCardPage> {
                       )
                     ]
                 ),
+                child: Column(
+                  children: [
+                    TextField(
+                      controller: questionController,
+                      decoration: InputDecoration(
+                        hintText: "Question",
+                      ),
+                    )
+                  ],
+
+                ),
+
+
               ),
             ),
             Column(

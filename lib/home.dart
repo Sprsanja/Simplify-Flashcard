@@ -49,6 +49,7 @@ class _HomeState extends State<Home> {
       deckColor1: AppColors.lavender,
       deckColor2: AppColors.cream,
       textStyle: AppTextStyles.heading,
+      cards: [],
     );
 
     setState(() {
